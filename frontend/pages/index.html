@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse notes | NoteShare</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-page="browse" data-protected>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" hidden></header>
+  <section id="session-panel" class="container site-container session-panel" aria-label="Session check">
+    <p id="session-message" role="status">Checking your session…</p>
+    <a href="login.html">Go to sign in</a>
+    <button id="session-retry" class="btn btn-outline-primary ms-2" type="button" hidden>Retry</button>
+  </section>
+  <main id="main" class="container site-container page-content" tabindex="-1" hidden>
+    <header class="library-heading">
+      <div>
+        <h1 id="browse-title">Study notes</h1>
+        <p>Find student summaries by course or academic major.</p>
+      </div>
+      <a class="btn btn-primary" href="upload.html"><span aria-hidden="true">+</span> Upload summary</a>
+    </header>
+    <section class="browse-section" aria-labelledby="results-title">
+      <form id="browse-form" class="filter-panel" role="search" action="index.html" method="get">
+        <fieldset id="browse-controls" disabled>
+          <legend class="visually-hidden">Search and filter summaries</legend>
+          <div class="filter-grid">
+            <div>
+              <label class="form-label" for="notes-search">Search summaries</label>
+              <div class="d-flex gap-2">
+                <input class="form-control" id="notes-search" name="q" type="search" placeholder="Search by title or topic">
+                <button class="btn btn-outline-primary" id="search-button" type="submit">Search</button>
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="major-filter">Academic major</label>
+              <select class="form-select" id="major-filter" name="major"><option value="">All majors</option></select>
+            </div>
+            <div>
+              <label class="form-label" for="course-filter">Course</label>
+              <select class="form-select" id="course-filter" name="course"><option value="">All courses</option></select>
+            </div>
+          </div>
+          <div class="form-check mine-filter">
+            <input class="form-check-input" id="my-summaries" name="mine" type="checkbox">
+            <label class="form-check-label" for="my-summaries">My summaries only</label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="results-heading">
+        <h2 id="results-title">Available summaries</h2>
+        <p id="results-count" role="status" hidden></p>
+      </div>
+      <p id="browse-loading" class="state-panel" role="status" hidden>Loading summaries…</p>
+      <p id="browse-empty" class="state-panel" role="status" hidden>No summaries match these filters.</p>
+      <p id="browse-error" class="alert alert-danger" role="alert" hidden></p>
+      <p id="browse-unavailable" class="state-panel">The summaries service is unavailable.</p>
+      <div id="summary-list"></div>
+      <template id="summary-card-template">
+        <article class="summary-card">
+          <span class="note-icon" aria-hidden="true"></span>
+          <div class="card-main">
+            <p class="course-tags"><span data-note="course"></span><span data-note="major"></span></p>
+            <h3 data-note="title"></h3>
+            <p class="summary-description" data-note="description"></p>
+            <p class="summary-author" data-note="uploader"></p>
+          </div>
+          <div class="card-actions">
+            <span class="rating-chip"><span aria-hidden="true">★</span> <span data-note="rating"></span></span>
+            <a class="text-link" data-note="link">View details <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </template>
+    </section>
+  </main>
+</body>
+</html>

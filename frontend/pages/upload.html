@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload summary | NoteShare</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-page="upload" data-protected>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" hidden></header>
+  <section id="session-panel" class="container site-container session-panel" aria-label="Session check">
+    <p id="session-message" role="status">Checking your session…</p>
+    <a href="login.html">Go to sign in</a>
+    <button id="session-retry" class="btn btn-outline-primary ms-2" type="button" hidden>Retry</button>
+  </section>
+  <main id="main" class="container site-container page-content" tabindex="-1" hidden>
+    <a class="back-link" href="index.html">← Study notes</a>
+    <header class="page-heading">
+      <h1 id="upload-title">Upload a summary</h1>
+      <p id="upload-intro">Add a PDF and the course it belongs to.</p>
+    </header>
+    <div class="work-grid">
+      <form id="upload-form" class="surface" action="upload.html" method="post" enctype="multipart/form-data">
+        <fieldset id="upload-fields" disabled>
+          <legend>Summary information</legend>
+          <div class="field">
+            <label class="form-label" for="summary-title">Summary title</label>
+            <input class="form-control" id="summary-title" name="title" placeholder="e.g. Database systems revision guide" maxlength="120" required aria-describedby="summary-title-error">
+            <p class="field-error" id="summary-title-error" hidden></p>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label class="form-label" for="summary-major">Academic major</label>
+              <select class="form-select" id="summary-major" name="major" required aria-describedby="summary-major-error"><option value="">Select a major</option></select>
+              <p class="field-error" id="summary-major-error" hidden></p>
+            </div>
+            <div class="field">
+              <label class="form-label" for="summary-course">Course</label>
+              <select class="form-select" id="summary-course" name="course" required aria-describedby="summary-course-error"><option value="">Select a course</option></select>
+              <p class="field-error" id="summary-course-error" hidden></p>
+            </div>
+          </div>
+          <div class="field">
+            <label class="form-label" for="summary-description">Short description</label>
+            <textarea class="form-control" id="summary-description" name="description" rows="3" maxlength="600" placeholder="Which topics or chapters are covered?" required aria-describedby="summary-description-error"></textarea>
+            <p class="field-error" id="summary-description-error" hidden></p>
+          </div>
+          <div class="file-panel">
+            <span class="note-icon" aria-hidden="true"></span>
+            <div class="field">
+              <label class="form-label" for="summary-file">Summary PDF</label>
+              <input class="form-control" id="summary-file" name="file" type="file" accept=".pdf,application/pdf" required aria-describedby="summary-file-hint selected-file summary-file-error">
+              <p id="summary-file-hint" class="field-hint">Accepted format: PDF</p>
+              <p id="selected-file" class="field-hint" role="status" hidden></p>
+              <p id="summary-file-error" class="field-error" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+        <p id="upload-unavailable" class="field-hint">The publishing service is unavailable.</p>
+        <p id="upload-feedback" class="alert" role="status" hidden></p>
+        <div id="upload-progress" class="mb-3" hidden>
+          <label for="upload-progress-bar">Uploading summary</label>
+          <progress id="upload-progress-bar" class="w-100"></progress>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="publish-button" type="submit" disabled>Publish summary</button>
+          <a class="btn btn-outline-primary" id="upload-cancel" href="index.html">Cancel</a>
+        </div>
+      </form>
+      <aside class="side-panel" aria-labelledby="upload-tips">
+        <h2 id="upload-tips">What to include</h2>
+        <ul>
+          <li>A short description of the topics or chapters your notes cover.</li>
+          <li>A PDF you have permission to share.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

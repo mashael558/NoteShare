@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | NoteShare</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-page="register" class="auth-page">
+  <main id="main" class="auth-layout">
+    <div class="auth-panel">
+      <a class="brand" href="login.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>NoteShare</span></a>
+      <section class="auth-content" aria-labelledby="auth-title">
+        <h1 id="auth-title">Create a NoteShare account</h1>
+        <p class="section-lead">Use your account to share and download study summaries.</p>
+        <noscript><p class="alert alert-info">Enable JavaScript to create an account.</p></noscript>
+        <div id="auth-feedback" class="alert" role="status" aria-live="polite" hidden></div>
+        <form id="auth-form" action="register.html" method="post">
+          <div class="field">
+          <label class="form-label" for="full-name">Full name</label>
+          <input class="form-control" id="full-name" name="fullName" autocomplete="name" placeholder="e.g. Lina Ahmed" maxlength="100" required aria-describedby="full-name-error">
+          <p id="full-name-error" class="field-error" hidden></p>
+        </div>
+          <div class="field">
+          <label class="form-label" for="email">Email address</label>
+          <input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.edu" maxlength="254" required aria-describedby="email-error">
+          <p id="email-error" class="field-error" hidden></p>
+        </div>
+          <div class="field">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-field">
+            <input class="form-control" type="password" id="password" name="password" autocomplete="new-password" required minlength="8" aria-describedby="password-error password-hint">
+            <button class="password-toggle" type="button" data-password-toggle="password" aria-controls="password" aria-label="Show password">Show</button>
+          </div>
+          <p id="password-hint" class="field-hint">Use at least 8 characters.</p>
+          <p id="password-error" class="field-error" hidden></p>
+        </div>
+          <div class="field">
+          <label class="form-label" for="confirm-password">Confirm password</label>
+          <div class="password-field">
+            <input class="form-control" type="password" id="confirm-password" name="confirmPassword" autocomplete="new-password" required aria-describedby="confirm-password-error">
+            <button class="password-toggle" type="button" data-password-toggle="confirm-password" aria-controls="confirm-password" aria-label="Show confirm password">Show</button>
+          </div>
+          <p id="confirm-password-error" class="field-error" hidden></p>
+        </div>
+          <button class="btn btn-primary auth-submit" id="auth-submit" type="submit" disabled>Create account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+      </section>
+    </div>
+    <aside class="auth-visual" aria-label="Reading room photograph">
+      <div class="auth-photo"><img src="../assets/reading-room.jpg" width="1024" height="831" alt="Historic reading room with oak desks and bookshelves"></div>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summary details | NoteShare</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script defer src="../assets/vendor/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-page="details" data-protected>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" hidden></header>
+  <section id="session-panel" class="container site-container session-panel" aria-label="Session check">
+    <p id="session-message" role="status">Checking your session…</p>
+    <a href="login.html">Go to sign in</a>
+    <button id="session-retry" class="btn btn-outline-primary ms-2" type="button" hidden>Retry</button>
+  </section>
+  <main id="main" class="container site-container page-content" tabindex="-1" hidden>
+    <a class="back-link" href="index.html">← Study notes</a>
+    <p id="details-loading" class="state-panel mt-4" role="status" hidden>Loading summary…</p>
+    <p id="details-error" class="alert alert-danger mt-4" role="alert" hidden></p>
+    <section id="details-unavailable" class="page-heading"><h1>Summary details</h1><p>The summary service is unavailable.</p></section>
+    <article id="summary-details" class="details-layout" aria-labelledby="details-title" hidden>
+      <header class="details-header">
+        <div class="course-tags"><span id="details-course"></span><span id="details-major"></span></div>
+        <h1 id="details-title"></h1>
+        <p class="details-meta" id="details-meta"><span id="details-uploader"></span><time id="details-date" hidden></time></p>
+      </header>
+      <div class="work-grid">
+        <div class="details-main">
+          <section class="surface" aria-labelledby="about-title">
+            <h2 id="about-title">About this summary</h2>
+            <p id="details-description"></p>
+          </section>
+          <section class="surface" aria-labelledby="rating-title">
+            <h2 id="rating-title">Rate this summary</h2>
+            <form id="rating-form" method="post" action="details.html">
+              <fieldset id="rating-fields" disabled>
+                <legend class="field-hint">Choose a rating from 1 to 5 stars.</legend>
+                <div class="rating-options">
+                  <label><input type="radio" name="rating" value="1" required><span><span aria-hidden="true">★</span> 1<span class="visually-hidden"> star</span></span></label>
+                  <label><input type="radio" name="rating" value="2" required><span><span aria-hidden="true">★</span> 2<span class="visually-hidden"> stars</span></span></label>
+                  <label><input type="radio" name="rating" value="3" required><span><span aria-hidden="true">★</span> 3<span class="visually-hidden"> stars</span></span></label>
+                  <label><input type="radio" name="rating" value="4" required><span><span aria-hidden="true">★</span> 4<span class="visually-hidden"> stars</span></span></label>
+                  <label><input type="radio" name="rating" value="5" required><span><span aria-hidden="true">★</span> 5<span class="visually-hidden"> stars</span></span></label>
+                </div>
+                <button class="btn btn-outline-primary mt-3" id="rating-submit" type="submit">Submit rating</button>
+              </fieldset>
+              <p id="rating-feedback" class="alert mt-3 mb-0" role="status" hidden></p>
+            </form>
+          </section>
+        </div>
+        <aside class="surface download-panel" aria-labelledby="download-title">
+          <span class="note-icon" aria-hidden="true"></span>
+          <h2 id="download-title">Summary PDF</h2>
+          <p id="details-filename" class="field-hint" hidden></p>
+          <p class="detail-rating"><span aria-hidden="true">★</span> <strong id="details-rating"></strong> <span id="details-rating-count"></span></p>
+          <button id="download-button" class="btn btn-primary w-100" type="button" disabled>Download PDF</button>
+          <p id="details-feedback" class="alert mt-3 mb-0" role="status" hidden></p>
+          <div id="owner-actions" class="owner-actions" hidden>
+            <a class="btn btn-outline-primary" id="edit-summary">Edit</a>
+            <button class="btn btn-outline-danger" id="open-delete" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal">Delete</button>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <div class="modal fade" id="delete-modal" tabindex="-1" aria-labelledby="delete-title" aria-describedby="delete-description" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="delete-title">Delete this summary?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="delete-description">This permanently removes the summary from NoteShare.</p>
+          <p id="delete-feedback" class="alert alert-danger mb-0" role="alert" hidden></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Keep summary</button>
+          <button type="button" class="btn btn-danger" id="confirm-delete">Delete summary</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

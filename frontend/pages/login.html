@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | NoteShare</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body data-page="login" class="auth-page">
+  <main id="main" class="auth-layout">
+    <div class="auth-panel">
+      <a class="brand" href="login.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>NoteShare</span></a>
+      <section class="auth-content" aria-labelledby="auth-title">
+        <h1 id="auth-title">Sign in to NoteShare</h1>
+        <p class="section-lead">Browse study summaries shared by students in your courses.</p>
+        <noscript><p class="alert alert-info">Enable JavaScript to sign in.</p></noscript>
+        <div id="auth-feedback" class="alert" role="status" aria-live="polite" hidden></div>
+        <form id="auth-form" action="login.html" method="post">
+          <div class="field">
+          <label class="form-label" for="email">Email address</label>
+          <input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.edu" maxlength="254" required aria-describedby="email-error">
+          <p id="email-error" class="field-error" hidden></p>
+        </div>
+          <div class="field">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-field">
+            <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required aria-describedby="password-error">
+            <button class="password-toggle" type="button" data-password-toggle="password" aria-controls="password" aria-label="Show password">Show</button>
+          </div>
+          <p id="password-error" class="field-error" hidden></p>
+        </div>
+          <button class="btn btn-primary auth-submit" id="auth-submit" type="submit" disabled>Sign in</button>
+        </form>
+        <p class="auth-switch">New to NoteShare? <a href="register.html">Create an account</a></p>
+      </section>
+    </div>
+    <aside class="auth-visual" aria-label="Reading room photograph">
+      <div class="auth-photo"><img src="../assets/reading-room.jpg" width="1024" height="831" alt="Historic reading room with oak desks and bookshelves"></div>
+    </aside>
+  </main>
+</body>
+</html>
