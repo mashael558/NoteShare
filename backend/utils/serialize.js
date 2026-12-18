@@ -1,14 +1,15 @@
 
-
 function ratingSummary(note) {
-  const ratings = note.ratings || [];
-  const count = ratings.length;
+  const count = note.ratingsCount || 0;
   const average = count
-    ? Math.round((ratings.reduce((sum, r) => sum + r.value, 0) / count) * 10) / 10
-    : null; 
-  return { averageRating: average, ratingCount: count };
-}
+    ? Math.round((note.avgRating || 0) * 10) / 10
+    : null;
 
+  return {
+    averageRating: average,
+    ratingCount: count,
+  };
+}
 
 function toClient(note) {
   return {
@@ -17,9 +18,16 @@ function toClient(note) {
     major: note.major,
     course: note.course,
     description: note.description,
-    fileName: note.file && note.file.name,
+
+    fileName: note.file?.name || null,
+
     createdAt: note.createdAt,
-    uploader: { id: String(note.uploader._id), fullName: note.uploader.fullName },
+
+    uploader: {
+      id: String(note.uploader?._id || note.uploader),
+      fullName: note.uploader?.fullName || '',
+    },
+
     ...ratingSummary(note),
   };
 }
@@ -30,4 +38,9 @@ const userToClient = (user) => ({
   email: user.email,
 });
 
-module.exports = { toClient, ratingSummary, userToClient };
+module.exports = {
+  toClient,
+  ratingSummary,
+  userToClient,
+};
+

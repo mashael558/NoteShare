@@ -1,29 +1,64 @@
+
 const mongoose = require('mongoose');
-
-
-const ratingSchema = new mongoose.Schema(
-  {
-    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-    value: { type: Number, required: true, min: 1, max: 5 },
-  },
-  { _id: false }
-);
 
 const noteSchema = new mongoose.Schema(
   {
-    title: { type: String, required: true, trim: true, minlength: 3, maxlength: 120 },
-    major: { type: String, required: true, trim: true },
-    course: { type: String, required: true, trim: true },
-    description: { type: String, required: true, trim: true, minlength: 10, maxlength: 600 },
-    uploader: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 3,
+      maxlength: 120,
+    },
+
+    major: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    course: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    description: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 10,
+      maxlength: 600,
+    },
+
+    uploader: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+      index: true,
+    },
 
     file: {
       name: { type: String, required: true },
       size: { type: Number, required: true },
-      data: { type: Buffer, required: true, select: false },
+      fileId: {
+        type: mongoose.Schema.Types.ObjectId,
+        required: true,
+      },
     },
 
-    ratings: { type: [ratingSchema], default: [] },
+    avgRating: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 5,
+    },
+
+    ratingsCount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
   },
   { timestamps: true }
 );
